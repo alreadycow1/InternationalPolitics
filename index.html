@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>국제 정치 w. 서논술형 | 여수여자고등학교 3차시 심화 탐구</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans KR', 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        /* 커스텀 스크롤바 */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* 타이핑 애니메이션 */
+        .typing-dot {
+            animation: typingBounce 1.4s infinite ease-in-out both;
+        }
+        .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+        .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typingBounce {
+            0%, 80%, 100% { transform: scale(0); }
+            40% { transform: scale(1); }
+        }
+        /* 인쇄 전용 스타일 */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .print-container {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- 토스트 메시지 알림 박스 (alert 대체) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+
+    <!-- 상단 헤더 -->
+    <header class="bg-gradient-to-r from-[#1E3A8A] via-[#1E40AF] to-[#2563EB] text-white shadow-md sticky top-0 z-40 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+            <!-- 타이틀 및 배지 -->
+            <div class="flex items-center gap-3">
+                <div class="bg-white/15 backdrop-blur-sm border border-white/25 rounded-xl px-3 py-1.5 flex items-center gap-2 shrink-0">
+                    <i data-lucide="globe-2" class="w-5 h-5 text-blue-200"></i>
+                    <span class="font-bold tracking-tight text-sm sm:text-base">국제 정치 w. 서논술형</span>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-xs font-semibold bg-blue-950/60 text-blue-100 px-2.5 py-0.5 rounded-full border border-blue-400/30">여수여자고등학교</span>
+                        <span class="text-xs font-medium text-blue-100">3차시 심화 탐구 (AI 반론-반박 챗봇)</span>
+                    </div>
+                    <h1 class="text-base sm:text-lg font-bold tracking-tight mt-0.5">러시아-우크라이나 전쟁 심화 탐구 & 논증 워크숍</h1>
+                </div>
+            </div>
+
+            <!-- 학번·이름 입력 및 시연 예시 버튼 -->
+            <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                <div class="flex items-center bg-white/10 border border-white/20 rounded-xl px-3 py-1.5 gap-2">
+                    <label for="student-id" class="text-xs text-blue-100 font-medium shrink-0">학번</label>
+                    <input type="text" id="student-id" placeholder="예: 20315" maxlength="10"
+                        class="w-20 bg-white text-slate-900 text-xs font-semibold px-2 py-1 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-300">
+                    <div class="w-px h-4 bg-white/25"></div>
+                    <label for="student-name" class="text-xs text-blue-100 font-medium shrink-0">이름</label>
+                    <input type="text" id="student-name" placeholder="성명 입력" maxlength="15"
+                        class="w-24 bg-white text-slate-900 text-xs font-semibold px-2 py-1 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-300">
+                </div>
+
+                <button type="button" onclick="loadSampleData()"
+                    class="inline-flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-xs px-3.5 py-2 rounded-xl shadow-sm transition active:scale-95 cursor-pointer">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    <span>현재 분야 전체 시연 채우기</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 4단계 워크플로우 내비게이션 탭 -->
+        <div class="bg-slate-900/25 border-t border-white/15">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2">
+                <nav class="grid grid-cols-2 sm:grid-cols-4 gap-2" aria-label="탐구 단계">
+                    <button type="button" id="tab-btn-1" onclick="switchStep(1)"
+                        class="step-tab flex items-center justify-center sm:justify-start gap-2.5 px-3.5 py-2.5 rounded-xl text-left transition cursor-pointer bg-white text-[#1E40AF] shadow-sm font-bold">
+                        <span class="w-6 h-6 rounded-full bg-[#1E40AF] text-white text-xs flex items-center justify-center font-extrabold shrink-0">1</span>
+                        <div class="truncate">
+                            <div class="text-xs sm:text-sm leading-tight truncate">탐구 설계</div>
+                            <div class="text-[11px] font-normal opacity-75 hidden md:block truncate">진로·주제·초기 주장</div>
+                        </div>
+                    </button>
+
+                    <button type="button" id="tab-btn-2" onclick="switchStep(2)"
+                        class="step-tab flex items-center justify-center sm:justify-start gap-2.5 px-3.5 py-2.5 rounded-xl text-left transition cursor-pointer text-blue-100 hover:bg-white/10 font-medium">
+                        <span class="w-6 h-6 rounded-full bg-white/20 text-white text-xs flex items-center justify-center font-extrabold shrink-0">2</span>
+                        <div class="truncate">
+                            <div class="text-xs sm:text-sm leading-tight truncate">AI 반론-반박 챗봇</div>
+                            <div class="text-[11px] font-normal opacity-75 hidden md:block truncate">논증 핑퐁 & 재료 추출</div>
+                        </div>
+                    </button>
+
+                    <button type="button" id="tab-btn-3" onclick="switchStep(3)"
+                        class="step-tab flex items-center justify-center sm:justify-start gap-2.5 px-3.5 py-2.5 rounded-xl text-left transition cursor-pointer text-blue-100 hover:bg-white/10 font-medium">
+                        <span class="w-6 h-6 rounded-full bg-white/20 text-white text-xs flex items-center justify-center font-extrabold shrink-0">3</span>
+                        <div class="truncate">
+                            <div class="text-xs sm:text-sm leading-tight truncate">서-본-결 글쓰기</div>
+                            <div class="text-[11px] font-normal opacity-75 hidden md:block truncate">400~600자 심화 작성</div>
+                        </div>
+                    </button>
+
+                    <button type="button" id="tab-btn-4" onclick="switchStep(4)"
+                        class="step-tab flex items-center justify-center sm:justify-start gap-2.5 px-3.5 py-2.5 rounded-xl text-left transition cursor-pointer text-blue-100 hover:bg-white/10 font-medium">
+                        <span class="w-6 h-6 rounded-full bg-white/20 text-white text-xs flex items-center justify-center font-extrabold shrink-0">4</span>
+                        <div class="truncate">
+                            <div class="text-xs sm:text-sm leading-tight truncate">자기 점검 & 결과지</div>
+                            <div class="text-[11px] font-normal opacity-75 hidden md:block truncate">체크리스트 & 출력/복사</div>
+                        </div>
+                    </button>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 콘텐츠 영역 -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+        <!-- =========================================================
+             [1단계: 탐구 설계]
+             ========================================================= -->
+        <section id="step-1" class="step-panel space-y-6">
+            <!-- 안내 배너 -->
+            <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-start gap-3.5">
+                    <div class="bg-[#1E40AF] text-white p-2.5 rounded-xl shrink-0 mt-0.5">
+                        <i data-lucide="compass" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-base sm:text-lg font-bold text-slate-900">1단계. 나의 진로·관심 분야와 연결한 심화 탐구 설계 (약 3분)</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                            2차시에서 배운 <strong>현실주의·자유주의 관점과 [사례 1~4]</strong>를 바탕으로, 나의 진로 시각에서 탐구할 질문과 초기 주장을 세워 보세요.
+                        </p>
+                    </div>
+                </div>
+                <span class="text-xs font-bold text-[#1E40AF] bg-white px-3 py-1.5 rounded-xl border border-blue-200 shrink-0 self-start sm:self-center">
+                    세특 연계 기초 설계
+                </span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- 왼쪽 7칸: 탐구 설계 입력 폼 -->
+                <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl shadow-sm p-5 sm:p-6 space-y-5">
+                    <!-- 1. 진로/관심 분야 선택 -->
+                    <div>
+                        <label class="block text-sm font-bold text-slate-800 mb-2">
+                            1. 나의 진로·관심 분야 선택 <span class="text-blue-600">*</span>
+                        </label>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2" id="career-options">
+                            <button type="button" onclick="selectCareer('외교·안보', this)" class="career-btn active-career px-3 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer bg-blue-50 border-[#2563EB] text-[#1E40AF]">
+                                🛡️ 외교·안보
+                            </button>
+                            <button type="button" onclick="selectCareer('경제·통상·에너지', this)" class="career-btn px-3 py-2.5 rounded-xl border border-slate-200 hover:border-blue-300 text-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer">
+                                ⚡ 경제·통상·에너지
+                            </button>
+                            <button type="button" onclick="selectCareer('법·인권·국제기구', this)" class="career-btn px-3 py-2.5 rounded-xl border border-slate-200 hover:border-blue-300 text-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer">
+                                ⚖️ 법·인권·국제기구
+                            </button>
+                            <button type="button" onclick="selectCareer('미디어·언론', this)" class="career-btn px-3 py-2.5 rounded-xl border border-slate-200 hover:border-blue-300 text-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer">
+                                📰 미디어·언론
+                            </button>
+                            <button type="button" onclick="selectCareer('보건·인도적 지원', this)" class="career-btn px-3 py-2.5 rounded-xl border border-slate-200 hover:border-blue-300 text-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer">
+                                🏥 보건·인도적 지원
+                            </button>
+                            <button type="button" onclick="selectCareer('과학기술·사이버 안보', this)" class="career-btn px-3 py-2.5 rounded-xl border border-slate-200 hover:border-blue-300 text-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer">
+                                🛰️ 과학기술·사이버 안보
+                            </button>
+                        </div>
+
+                        <!-- 선택한 진로·관심 분야에 따라 즉시 바뀌는 동적 예시 안내 카드 -->
+                        <div id="career-dynamic-example-card" class="mt-3.5 p-4 rounded-2xl bg-gradient-to-br from-blue-50 via-indigo-50/70 to-slate-50 border border-blue-200 space-y-2.5">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-1.5 text-xs font-extrabold text-[#1E40AF]">
+                                    <i data-lucide="lightbulb" class="w-4 h-4 text-amber-500"></i>
+                                    <span id="dynamic-card-title">[외교·안보] 분야 맞춤형 탐구 예시</span>
+                                </div>
+                                <button type="button" onclick="applyCareerPresetToInputs()"
+                                    class="inline-flex items-center gap-1.5 bg-[#1E40AF] hover:bg-[#1E3A8A] text-white text-[11px] font-bold px-3 py-1.5 rounded-lg shadow-sm transition active:scale-95 cursor-pointer">
+                                    <i data-lucide="copy-plus" class="w-3.5 h-3.5"></i>
+                                    <span>이 분야 예시 입력칸에 바로 채우기</span>
+                                </button>
+                            </div>
+                            <p id="dynamic-card-desc" class="text-xs text-slate-600 leading-relaxed">
+                                국가의 생존을 위한 독자적 군사 대비([사례 1])와 동맹 차원의 집단안보([사례 2]) 사이에서 확전을 억제하고 안보 균형을 잡는 외교 전략을 탐구합니다.
+                            </p>
+                            <div class="bg-white/90 rounded-xl p-3 border border-blue-100 space-y-1.5 text-xs">
+                                <div>
+                                    <span class="font-bold text-[#1E40AF]">• 예시 주제: </span>
+                                    <span id="dynamic-ex-topic" class="text-slate-800 font-medium">폴란드의 독자적 파병 의지와 나토(NATO) 집단안보의 균형점 모색</span>
+                                </div>
+                                <div>
+                                    <span class="font-bold text-emerald-700]">• 예시 질문: </span>
+                                    <span id="dynamic-ex-question" class="text-slate-700">인접국의 독자적 군사 대비([사례 1])와 나토 차원의 집단안보([사례 2])가 맞물릴 때, 유럽의 확전 위험을 줄이기 위해 외교·안보 전략은 어느 쪽에 무게를 두어야 하는가?</span>
+                                </div>
+                                <div>
+                                    <span class="font-bold text-indigo-700">• 예시 주장: </span>
+                                    <span id="dynamic-ex-claim" class="text-slate-700">독자적 억지력만 강조하면 우발적 확전 위험이 커지므로, 동맹 간 조율과 외교적 안전장치를 병행하는 균형 전략이 필요하다.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. 핵심 개념어 태그 선택 -->
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <label class="block text-sm font-bold text-slate-800">
+                                2. 활용할 핵심 개념어 (2~4개 선택 또는 추가) <span class="text-blue-600">*</span>
+                            </label>
+                            <span id="selected-tags-count" class="text-xs font-semibold text-blue-600">0개 선택됨</span>
+                        </div>
+                        <div class="flex flex-wrap gap-2 mb-2.5" id="concept-tags-pool">
+                            <button type="button" onclick="toggleConceptTag('현실주의', this)" class="concept-tag px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-400 transition cursor-pointer">#현실주의</button>
+                            <button type="button" onclick="toggleConceptTag('자유주의', this)" class="concept-tag px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-400 transition cursor-pointer">#자유주의</button>
+                            <button type="button" onclick="toggleConceptTag('세력균형', this)" class="concept-tag px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-400 transition cursor-pointer">#세력균형</button>
+                            <button type="button" onclick="toggleConceptTag('집단안보', this)" class="concept-tag px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-400 transition cursor-pointer">#집단안보</button>
+                            <button type="button" onclick="toggleConceptTag('경제적 실리주의', this)" class="concept-tag px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-400 transition cursor-pointer">#경제적 실리주의</button>
+                            <button type="button" onclick="toggleConceptTag('경제적 상호의존', this)" class="concept-tag px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-400 transition cursor-pointer">#경제적 상호의존</button>
+                            <button type="button" onclick="toggleConceptTag('인도적 협력', this)" class="concept-tag px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-400 transition cursor-pointer">#인도적 협력</button>
+                            <button type="button" onclick="toggleConceptTag('확전 억제', this)" class="concept-tag px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-400 transition cursor-pointer">#확전 억제</button>
+                        </div>
+                        <div class="flex gap-2">
+                            <input type="text" id="custom-tag-input" placeholder="추가 개념어 직접 입력 후 Enter 또는 추가 클릭"
+                                onkeydown="if(event.key==='Enter'){event.preventDefault(); addCustomTag();}"
+                                class="flex-1 px-3.5 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <button type="button" onclick="addCustomTag()"
+                                class="px-3.5 py-2 bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold rounded-xl transition cursor-pointer shrink-0">
+                                + 추가
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 3. 탐구 주제 -->
+                    <div>
+                        <label for="inquiry-topic" class="block text-sm font-bold text-slate-800 mb-1.5">
+                            3. 나의 심화 탐구 주제 <span class="text-blue-600">*</span>
+                        </label>
+                        <input type="text" id="inquiry-topic"
+                            placeholder="예: 폴란드의 독자적 파병 의지와 나토(NATO) 집단안보의 균형점 모색"
+                            class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+
+                    <!-- 4. 핵심 탐구 질문 -->
+                    <div>
+                        <label for="inquiry-question" class="block text-sm font-bold text-slate-800 mb-1.5">
+                            4. 핵심 탐구 질문 (AI 챗봇에게 던질 질문) <span class="text-blue-600">*</span>
+                        </label>
+                        <textarea id="inquiry-question" rows="2"
+                            placeholder="예: 인접국의 독자적 군사 대비([사례 1])와 나토 차원의 집단안보([사례 2])가 맞물릴 때, 유럽의 확전 위험을 줄이기 위해 외교·안보 전략은 어느 쪽에 무게를 두어야 하는가?"
+                            class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    </div>
+
+                    <!-- 5. 나의 초기 주장 -->
+                    <div>
+                        <label for="initial-claim" class="block text-sm font-bold text-slate-800 mb-1.5">
+                            5. 나의 초기 주장 (입장) <span class="text-blue-600">*</span>
+                        </label>
+                        <textarea id="initial-claim" rows="3"
+                            placeholder="예: 독자적 억지력만 강조하면 우발적 확전 위험이 커지므로, 동맹 간 조율과 외교적 안전장치를 병행하는 균형 전략이 필요하다."
+                            class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    </div>
+
+                    <div class="pt-2 flex justify-end">
+                        <button type="button" onclick="goToStep2WithSetup()"
+                            class="inline-flex items-center gap-2 bg-[#1E40AF] hover:bg-[#1E3A8A] text-white font-bold text-sm px-5 py-3 rounded-xl shadow-sm transition active:scale-95 cursor-pointer">
+                            <span>2단계: AI 반론-반박 챗봇 시작하기</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 오른쪽 5칸: 진로 키워드 맞춤형 주제 추천 AI 챗봇 + [사례 1~4] 요약 가이드 -->
+                <div class="lg:col-span-5 space-y-4">
+                    <!-- 진로 키워드 맞춤형 주제 추천 AI 챗봇 패널 -->
+                    <div class="bg-white border-2 border-emerald-200 rounded-2xl shadow-sm overflow-hidden flex flex-col">
+                        <!-- 챗봇 헤더 -->
+                        <div class="bg-gradient-to-r from-slate-900 via-slate-800 to-emerald-950 text-white px-4 py-3 flex items-center justify-between">
+                            <div class="flex items-center gap-2.5">
+                                <div class="w-8 h-8 rounded-xl bg-emerald-600 flex items-center justify-center shrink-0">
+                                    <i data-lucide="sparkles" class="w-4 h-4 text-white"></i>
+                                </div>
+                                <div>
+                                    <div class="text-xs sm:text-sm font-bold leading-tight">진로 키워드 맞춤형 주제 추천 AI</div>
+                                    <div class="text-[11px] text-emerald-200">희망 진로·전공 키워드 → 세특 탐구 주제 3종 제안</div>
+                                </div>
+                            </div>
+                            <button type="button" onclick="resetCareerBot()"
+                                class="text-[11px] font-semibold bg-white/10 hover:bg-white/20 text-slate-200 px-2.5 py-1 rounded-lg transition cursor-pointer">
+                                초기화
+                            </button>
+                        </div>
+
+                        <!-- 추천 키워드 칩 바 -->
+                        <div class="px-3.5 py-2.5 bg-emerald-50/70 border-b border-emerald-100">
+                            <div class="text-[11px] font-bold text-emerald-900 mb-1.5 flex items-center gap-1">
+                                <i data-lucide="tag" class="w-3 h-3"></i>
+                                <span>빠른 진로 키워드 클릭 또는 아래 자유 입력:</span>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5">
+                                <button type="button" onclick="triggerCareerKeyword('간호·보건')" class="px-2.5 py-1 rounded-full bg-white hover:bg-emerald-600 hover:text-white text-emerald-800 border border-emerald-200 text-[11px] font-semibold transition cursor-pointer">간호·보건</button>
+                                <button type="button" onclick="triggerCareerKeyword('AI·반도체')" class="px-2.5 py-1 rounded-full bg-white hover:bg-emerald-600 hover:text-white text-emerald-800 border border-emerald-200 text-[11px] font-semibold transition cursor-pointer">AI·반도체</button>
+                                <button type="button" onclick="triggerCareerKeyword('무역·물류')" class="px-2.5 py-1 rounded-full bg-white hover:bg-emerald-600 hover:text-white text-emerald-800 border border-emerald-200 text-[11px] font-semibold transition cursor-pointer">무역·물류</button>
+                                <button type="button" onclick="triggerCareerKeyword('건축·도시재건')" class="px-2.5 py-1 rounded-full bg-white hover:bg-emerald-600 hover:text-white text-emerald-800 border border-emerald-200 text-[11px] font-semibold transition cursor-pointer">건축·도시재건</button>
+                                <button type="button" onclick="triggerCareerKeyword('기후·에너지')" class="px-2.5 py-1 rounded-full bg-white hover:bg-emerald-600 hover:text-white text-emerald-800 border border-emerald-200 text-[11px] font-semibold transition cursor-pointer">기후·에너지</button>
+                                <button type="button" onclick="triggerCareerKeyword('법조·인권')" class="px-2.5 py-1 rounded-full bg-white hover:bg-emerald-600 hover:text-white text-emerald-800 border border-emerald-200 text-[11px] font-semibold transition cursor-pointer">법조·인권</button>
+                                <button type="button" onclick="triggerCareerKeyword('언론·미디어')" class="px-2.5 py-1 rounded-full bg-white hover:bg-emerald-600 hover:text-white text-emerald-800 border border-emerald-200 text-[11px] font-semibold transition cursor-pointer">언론·미디어</button>
+                            </div>
+                        </div>
+
+                        <!-- 진로 챗봇 대화 및 카드 출력 영역 -->
+                        <div id="career-bot-messages" class="p-3.5 h-[340px] overflow-y-auto space-y-3 bg-slate-50/70">
+                            <div class="flex items-start gap-2">
+                                <div class="w-7 h-7 rounded-lg bg-emerald-700 text-white flex items-center justify-center shrink-0 mt-0.5">
+                                    <i data-lucide="bot" class="w-3.5 h-3.5"></i>
+                                </div>
+                                <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none p-3 shadow-sm text-xs text-slate-700 leading-relaxed">
+                                    희망 진로나 관심 전공 키워드(예: <strong>간호, AI·반도체, 무역·물류, 건축·도시재건, 기후·에너지, 법조·인권</strong> 등)를 입력해 보세요!<br>
+                                    러-우 전쟁 <strong>[사례 1~4]</strong> 및 <strong>현실주의·자유주의</strong>와 연결된 <strong>맞춤형 심화 탐구 주제 3가지</strong>를 정리해 드립니다. 추천 후 <em>"현실주의 한계 쪽으로 좁혀줘"</em>처럼 후속 질문도 가능합니다.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 진로 키워드 / 후속 질문 입력 바 -->
+                        <div class="p-3 bg-white border-t border-slate-200">
+                            <div class="flex gap-2">
+                                <input type="text" id="career-bot-input"
+                                    placeholder="키워드 또는 요청 입력 (예: 간호학과, 현실주의 한계로 좁혀줘)"
+                                    onkeydown="if(event.key==='Enter'){event.preventDefault(); sendCareerBotMessage();}"
+                                    class="flex-1 px-3 py-2 text-xs border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <button type="button" onclick="sendCareerBotMessage()"
+                                    class="px-3.5 py-2 bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs rounded-xl transition flex items-center gap-1 shrink-0 cursor-pointer">
+                                    <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                                    <span>주제 추천</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2차시 핵심 [사례 1~4] 요약 가이드 카드 -->
+                    <div class="bg-white border border-slate-200 rounded-2xl shadow-sm p-5">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <div class="flex items-center gap-2 text-[#1E40AF] font-bold text-sm">
+                                <i data-lucide="book-open" class="w-4 h-4"></i>
+                                <span>2차시 학습 근거 자료: [사례 1~4] 요약</span>
+                            </div>
+                            <button type="button" onclick="toggleCasesAccordion()" id="toggle-cases-btn"
+                                class="text-xs font-semibold text-slate-600 hover:text-[#1E40AF] bg-slate-100 px-2.5 py-1 rounded-lg transition cursor-pointer">
+                                접기/펼치기
+                            </button>
+                        </div>
+                        <p class="text-xs text-slate-500 mb-3.5">
+                            탐구 질문과 반박을 만들 때 아래 4가지 수업 사례를 근거로 연결하면 논리성이 크게 높아집니다.
+                        </p>
+
+                        <div class="space-y-3" id="cases-summary-list">
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-xs font-extrabold text-[#1E40AF]">[사례 1] 폴란드의 참전·독자 개입 의지</span>
+                                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-blue-100 text-blue-800">현실주의</span>
+                                </div>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    국방비 증액 및 군 현대화 추진, 발트 3국 공격 시 <strong>나토 결정을 기다리지 않고 즉각 파병·지원</strong>하겠다는 독자적 안보 대응.
+                                </p>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-xs font-extrabold text-emerald-800">[사례 2] NATO 집단안보와 내부 분열</span>
+                                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800">자유주의 작동·균열</span>
+                                </div>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    집단 방위 조항에 따른 공동 대응·제재 요청이 작동했으나, 우크라이나 영공 격추·개입 수위를 두고 <strong>회원국 간 입장 차와 직접 충돌 우려</strong> 표출.
+                                </p>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-xs font-extrabold text-amber-800">[사례 3] 경제적 실리주의 선택</span>
+                                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-amber-100 text-amber-800">자유주의의 한계</span>
+                                </div>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    일부 국가가 규범·제재 연대보다 값싼 에너지 거래 등 <strong>경제적 실익</strong>을 우선하고, 유럽 내 에너지 가격 급등으로 제재 연대에 균열 발생.
+                                </p>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-xs font-extrabold text-indigo-800">[사례 4] 전쟁 속 인도적 지원과 협력</span>
+                                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800">현실주의의 한계</span>
+                                </div>
+                                <p class="text-xs text-slate-600 leading-relaxed">
+                                    무력 충돌 속에서도 인접국 피란민 수용, 식량·의료 구호, 인도적 통로 마련 등 <strong>힘의 논리로 환원되지 않는 연대와 협력</strong> 지속.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             [2단계: AI 반론-반박 챗봇]
+             ========================================================= -->
+        <section id="step-2" class="step-panel hidden space-y-6">
+            <!-- 안내 배너 -->
+            <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-start gap-3.5">
+                    <div class="bg-[#1E40AF] text-white p-2.5 rounded-xl shrink-0 mt-0.5">
+                        <i data-lucide="messages-square" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-base sm:text-lg font-bold text-slate-900">2단계. 반론 AI와 논증 핑퐁 & 글쓰기 재료 추출 (약 5분)</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                            <strong>① '반론 받기'</strong>로 내 주장의 약점을 찌르는 반론을 확인하고 → <strong>② 나의 재반박 입력</strong> 후 → <strong>③ '글쓰기 재료로 추출하기'</strong>를 누르세요.
+                        </p>
+                    </div>
+                </div>
+                <button type="button" onclick="resetChat()"
+                    class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 bg-white px-3 py-2 rounded-xl border border-slate-200 shrink-0 cursor-pointer">
+                    <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                    <span>대화 초기화</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- 왼쪽 7칸: 반론 AI 채팅 창 -->
+                <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl shadow-sm flex flex-col h-[560px] overflow-hidden">
+                    <!-- 채팅 상단 바 -->
+                    <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between shrink-0">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-xl bg-blue-600 flex items-center justify-center">
+                                <i data-lucide="bot" class="w-4 h-4 text-white"></i>
+                            </div>
+                            <div>
+                                <div class="text-sm font-bold leading-tight">국제정치 비판적 반론 AI 튜터</div>
+                                <div class="text-[11px] text-slate-300">사례 1~4 기반 3~4문장 압축 반론 모드</div>
+                            </div>
+                        </div>
+                        <button type="button" onclick="requestCounterArgument()"
+                            class="inline-flex items-center gap-1.5 bg-[#2563EB] hover:bg-blue-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow transition active:scale-95 cursor-pointer">
+                            <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+                            <span>반론 받기</span>
+                        </button>
+                    </div>
+
+                    <!-- 채팅 메시지 로그 영역 -->
+                    <div id="chat-messages" class="flex-1 p-4 overflow-y-auto space-y-4 bg-slate-50/70">
+                        <!-- 초기 안내 말풍선 -->
+                        <div class="flex items-start gap-2.5">
+                            <div class="w-8 h-8 rounded-xl bg-[#1E40AF] text-white flex items-center justify-center shrink-0 mt-0.5">
+                                <i data-lucide="bot" class="w-4 h-4"></i>
+                            </div>
+                            <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none p-3.5 shadow-sm max-w-[88%]">
+                                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                    안녕하세요! 1단계에서 작성한 <strong>탐구 질문과 초기 주장</strong>을 바탕으로 날카로운 반대 시각을 던져드릴게요.<br>
+                                    상단의 <strong>[반론 받기]</strong> 버튼을 눌러 대화를 시작해 보세요!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 학생 재반박 입력 폼 -->
+                    <div class="p-3 bg-white border-t border-slate-200 shrink-0">
+                        <div class="flex gap-2">
+                            <textarea id="rebuttal-input" rows="2"
+                                placeholder="AI의 반론에 대한 나의 재반박을 입력하세요 (예: 물론 확전 위험이 있지만, 억지력이 부재할 경우 오히려 침략을 유인하므로...)"
+                                onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); sendStudentRebuttal();}"
+                                class="flex-1 px-3.5 py-2 text-xs sm:text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"></textarea>
+                            <button type="button" onclick="sendStudentRebuttal()"
+                                class="px-4 py-2 bg-[#1E40AF] hover:bg-[#1E3A8A] text-white font-bold text-xs sm:text-sm rounded-xl transition flex flex-col items-center justify-center gap-1 shrink-0 cursor-pointer">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                <span>반박 전송</span>
+                            </button>
+                        </div>
+                        <div class="flex items-center justify-between mt-2 text-[11px] text-slate-500">
+                            <span>Enter로 전송 / Shift+Enter로 줄바꿈</span>
+                            <span id="turn-indicator" class="font-semibold text-blue-600">진행 상태: 반론 대기 중</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 오른쪽 5칸: 내 설정 요약 & 글쓰기 재료 추출 카드 -->
+                <div class="lg:col-span-5 flex flex-col gap-4">
+                    <!-- 현재 설정된 탐구 질문·주장 미니 카드 -->
+                    <div class="bg-white border border-slate-200 rounded-2xl shadow-sm p-4 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">내 탐구 설계 요약</span>
+                            <button type="button" onclick="switchStep(1)" class="text-xs font-semibold text-blue-600 hover:underline cursor-pointer">수정하기</button>
+                        </div>
+                        <div class="text-xs font-bold text-[#1E40AF]" id="summary-career-topic">진로 분야 및 주제를 1단계에서 입력해 주세요.</div>
+                        <p class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-100 leading-relaxed" id="summary-claim-preview">
+                            초기 주장이 여기에 표시됩니다.
+                        </p>
+                    </div>
+
+                    <!-- 글쓰기 재료 추출 카드 -->
+                    <div class="bg-white border-2 border-blue-200 rounded-2xl shadow-sm p-5 flex-1 flex flex-col justify-between space-y-4">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <div class="flex items-center gap-2 text-[#1E40AF] font-bold text-sm">
+                                    <i data-lucide="layers" class="w-4 h-4"></i>
+                                    <span>추출된 논증 글쓰기 재료</span>
+                                </div>
+                                <button type="button" onclick="extractWritingMaterials()"
+                                    class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow-sm transition active:scale-95 cursor-pointer">
+                                    <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+                                    <span>글쓰기 재료로 추출하기</span>
+                                </button>
+                            </div>
+
+                            <div class="space-y-3" id="extracted-materials-box">
+                                <div class="p-3 rounded-xl bg-rose-50/70 border border-rose-200">
+                                    <div class="text-[11px] font-extrabold text-rose-800 mb-1">① AI가 제기한 핵심 반론</div>
+                                    <textarea id="material-counter" rows="2" placeholder="대화 후 [글쓰기 재료로 추출하기]를 누르거나 핵심 반론을 직접 다듬어 적으세요."
+                                        class="w-full bg-white/80 text-xs text-slate-700 p-2 rounded-lg border border-rose-200 focus:outline-none focus:ring-1 focus:ring-rose-400"></textarea>
+                                </div>
+
+                                <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-200">
+                                    <div class="text-[11px] font-extrabold text-[#1E40AF] mb-1">② 나의 재반박 논리 (한계 보완)</div>
+                                    <textarea id="material-rebuttal" rows="2" placeholder="AI 반론을 재반박한 나의 핵심 논리가 자동으로 정리됩니다."
+                                        class="w-full bg-white/80 text-xs text-slate-700 p-2 rounded-lg border border-blue-200 focus:outline-none focus:ring-1 focus:ring-blue-400"></textarea>
+                                </div>
+
+                                <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                                    <div class="text-[11px] font-extrabold text-emerald-800 mb-1">③ 진로 연계 시사점 및 제언 포인트</div>
+                                    <textarea id="material-implication" rows="2" placeholder="내 진로·관심 분야에서 도출한 정책·제도적 제언이 정리됩니다."
+                                        class="w-full bg-white/80 text-xs text-slate-700 p-2 rounded-lg border border-emerald-200 focus:outline-none focus:ring-1 focus:ring-emerald-400"></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="button" onclick="switchStep(3)"
+                            class="w-full inline-flex items-center justify-center gap-2 bg-[#1E40AF] hover:bg-[#1E3A8A] text-white font-bold text-sm px-4 py-3 rounded-xl shadow-sm transition active:scale-95 cursor-pointer">
+                            <span>3단계: 서-본-결 심화 글쓰기로 이동</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             [3단계: 서-본-결 심화 탐구 글쓰기]
+             ========================================================= -->
+        <section id="step-3" class="step-panel hidden space-y-6">
+            <!-- 안내 배너 -->
+            <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-start gap-3.5">
+                    <div class="bg-[#1E40AF] text-white p-2.5 rounded-xl shrink-0 mt-0.5">
+                        <i data-lucide="pen-tool" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-base sm:text-lg font-bold text-slate-900">3단계. 서론–본론–결론 심화 탐구 글쓰기 (약 5~7분)</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                            왼쪽의 <strong>탐구 재료</strong>와 <strong>[사례 1~4] 출처 표기</strong>를 반영하여 <strong>400~600자 내외</strong>의 완성된 글을 작성해 보세요.
+                        </p>
+                    </div>
+                </div>
+                <button type="button" onclick="insertDraftTemplate()"
+                    class="inline-flex items-center gap-1.5 text-xs font-bold text-[#1E40AF] bg-white hover:bg-blue-100 px-3.5 py-2 rounded-xl border border-blue-200 shrink-0 cursor-pointer">
+                    <i data-lucide="file-plus-2" class="w-3.5 h-3.5"></i>
+                    <span>재료 기반 초안 뼈대 채우기</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- 왼쪽 5칸: 추출된 재료 & 사례 1~4 참고 카드 -->
+                <div class="lg:col-span-5 space-y-4">
+                    <!-- 1~2단계 도출 재료 카드 -->
+                    <div class="bg-white border border-slate-200 rounded-2xl shadow-sm p-4 sm:p-5 space-y-3">
+                        <div class="flex items-center gap-2 text-[#1E40AF] font-bold text-sm">
+                            <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+                            <span>내가 모은 글쓰기 재료 (1~2단계)</span>
+                        </div>
+
+                        <div class="space-y-2.5 text-xs">
+                            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                                <span class="font-bold text-slate-800 block mb-0.5">• 진로 & 탐구 질문:</span>
+                                <span id="ref-question" class="text-slate-600">1단계에서 입력한 탐구 질문</span>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                                <span class="font-bold text-slate-800 block mb-0.5">• 핵심 개념어:</span>
+                                <span id="ref-tags" class="text-blue-700 font-semibold">선택된 개념어</span>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-rose-50/70 border border-rose-200">
+                                <span class="font-bold text-rose-800 block mb-0.5">• AI 반론 요약:</span>
+                                <span id="ref-counter" class="text-slate-700">2단계에서 추출된 반론</span>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-blue-50/70 border border-blue-200">
+                                <span class="font-bold text-[#1E40AF] block mb-0.5">• 나의 재반박 요약:</span>
+                                <span id="ref-rebuttal" class="text-slate-700">2단계에서 정리한 반박</span>
+                            </div>
+                            <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
+                                <span class="font-bold text-emerald-800 block mb-0.5">• 진로 연계 시사점:</span>
+                                <span id="ref-implication" class="text-slate-700">2단계에서 정리한 제언</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- [사례 1~4] 빠른 인용 참고 카드 -->
+                    <div class="bg-white border border-slate-200 rounded-2xl shadow-sm p-4 sm:p-5">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                                <i data-lucide="quote" class="w-3.5 h-3.5 text-blue-600"></i>
+                                <span>쓰기 윤리: 사례 출처 클릭 삽입</span>
+                            </span>
+                            <span class="text-[11px] text-slate-400">클릭 시 커서 위치에 삽입</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" onclick="insertCitation('[사례 1]')" class="text-left p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 transition cursor-pointer">
+                                <div class="text-xs font-bold text-[#1E40AF]">+ [사례 1]</div>
+                                <div class="text-[11px] text-slate-500 truncate">폴란드 참전·독자 대응</div>
+                            </button>
+                            <button type="button" onclick="insertCitation('[사례 2]')" class="text-left p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 transition cursor-pointer">
+                                <div class="text-xs font-bold text-emerald-700">+ [사례 2]</div>
+                                <div class="text-[11px] text-slate-500 truncate">NATO 집단안보·분열</div>
+                            </button>
+                            <button type="button" onclick="insertCitation('[사례 3]')" class="text-left p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 transition cursor-pointer">
+                                <div class="text-xs font-bold text-amber-700">+ [사례 3]</div>
+                                <div class="text-[11px] text-slate-500 truncate">경제적 실리주의 한계</div>
+                            </button>
+                            <button type="button" onclick="insertCitation('[사례 4]')" class="text-left p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 transition cursor-pointer">
+                                <div class="text-xs font-bold text-indigo-700">+ [사례 4]</div>
+                                <div class="text-[11px] text-slate-500 truncate">전쟁 속 인도적 협력</div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 오른쪽 7칸: 서-본-결 에디터 & 실시간 글자 수 카운터 -->
+                <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl shadow-sm p-5 sm:p-6 flex flex-col justify-between space-y-4">
+                    <div class="space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
+                            <div>
+                                <h3 class="text-sm sm:text-base font-bold text-slate-900">서론 – 본론 – 결론 심화 탐구 답안 작성</h3>
+                                <p class="text-xs text-slate-500">문단 구조를 구분해 작성하면 논리 전개가 더욱 선명해집니다.</p>
+                            </div>
+                            <!-- 실시간 글자 수 게이지 -->
+                            <div class="flex items-center gap-2 bg-slate-100 px-3 py-1.5 rounded-xl">
+                                <span class="text-xs text-slate-600 font-medium">공백 포함</span>
+                                <span id="char-count-num" class="text-sm font-extrabold text-[#1E40AF]">0</span>
+                                <span class="text-xs text-slate-500">/ 목표 400~600자</span>
+                                <span id="char-status-badge" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-200 text-slate-600">작성 전</span>
+                            </div>
+                        </div>
+
+                        <!-- 서론 / 본론 / 결론 구조 가이드 칩 -->
+                        <div class="grid grid-cols-3 gap-2 text-[11px]">
+                            <div class="p-2 rounded-xl bg-blue-50/80 border border-blue-100 text-slate-700">
+                                <strong class="text-[#1E40AF] block">1. 서론 (약 100자)</strong>
+                                문제 상황 제기 + 핵심 주장
+                            </div>
+                            <div class="p-2 rounded-xl bg-blue-50/80 border border-blue-100 text-slate-700">
+                                <strong class="text-[#1E40AF] block">2. 본론 (약 300자)</strong>
+                                개념·사례 근거 + 반론 및 재반박
+                            </div>
+                            <div class="p-2 rounded-xl bg-blue-50/80 border border-blue-100 text-slate-700">
+                                <strong class="text-[#1E40AF] block">3. 결론 (약 100자)</strong>
+                                진로 연계 시사점 및 해결 제언
+                            </div>
+                        </div>
+
+                        <!-- 통합 에디터 -->
+                        <div>
+                            <textarea id="final-essay-editor" rows="13" oninput="updateCharCount()"
+                                placeholder="(서론) 러-우 전쟁과 유럽 안보 위기 속에서 제기되는 문제 상황과 나의 핵심 주장을 두괄식으로 밝히세요.&#10;&#10;(본론) [사례 1~4]와 현실주의·자유주의 개념을 근거로 주장을 뒷받침하고, AI와 나눈 반론과 나의 재반박 논리를 서술하세요.&#10;&#10;(결론) 나의 진로·관심 분야 시각에서 도출한 시사점과 갈등 완화를 위한 구체적 방향을 제시하며 마무리하세요."
+                                class="w-full p-4 text-sm text-slate-800 leading-relaxed border border-slate-300 rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-2">
+                        <button type="button" onclick="switchStep(2)"
+                            class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 px-3.5 py-2.5 rounded-xl border border-slate-200 cursor-pointer">
+                            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                            <span>이전 단계</span>
+                        </button>
+                        <button type="button" onclick="goToStep4WithReport()"
+                            class="inline-flex items-center gap-2 bg-[#1E40AF] hover:bg-[#1E3A8A] text-white font-bold text-sm px-5 py-3 rounded-xl shadow-sm transition active:scale-95 cursor-pointer">
+                            <span>4단계: 자기 점검 및 결과지 완성</span>
+                            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             [4단계: 자기 점검 및 결과지 출력/복사]
+             ========================================================= -->
+        <section id="step-4" class="step-panel hidden space-y-6">
+            <!-- 상단 액션 바 -->
+            <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+                <div class="flex items-start gap-3.5">
+                    <div class="bg-[#1E40AF] text-white p-2.5 rounded-xl shrink-0 mt-0.5">
+                        <i data-lucide="award" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-base sm:text-lg font-bold text-slate-900">4단계. 서·논술형 자기 점검 & 탐구 결과지 제출/출력</h2>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                            왼쪽 체크리스트로 스스로 점검한 뒤, 오른쪽 결과지를 <strong>전체 복사</strong>해 클래스룸·설문에 제출하거나 <strong>인쇄(PDF 저장)</strong>하세요.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <button type="button" onclick="copyFinalReport()"
+                        class="inline-flex items-center gap-1.5 bg-[#1E40AF] hover:bg-[#1E3A8A] text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-sm transition active:scale-95 cursor-pointer">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                        <span>전체 복사하기</span>
+                    </button>
+                    <button type="button" onclick="window.print()"
+                        class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-sm transition active:scale-95 cursor-pointer">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                        <span>인쇄 (PDF 저장)</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- 왼쪽 5칸: 서논술형 자기 점검 체크리스트 -->
+                <div class="lg:col-span-5 bg-white border border-slate-200 rounded-2xl shadow-sm p-5 sm:p-6 space-y-5 no-print">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                            <i data-lucide="list-checks" class="w-5 h-5 text-[#1E40AF]"></i>
+                            <span>서·논술형 자기 점검 체크리스트</span>
+                        </h3>
+                        <span id="checklist-score-badge" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-blue-100 text-[#1E40AF]">0 / 5 완료</span>
+                    </div>
+
+                    <div class="space-y-3" id="self-checklist">
+                        <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="checkbox" class="self-check mt-1 w-4 h-4 text-blue-600 rounded focus:ring-blue-500" onchange="updateChecklistSummary()" data-label="주장 명확성: 서론에서 탐구 질문에 대한 핵심 주장을 두괄식으로 명확히 제시함">
+                            <div class="text-xs sm:text-sm">
+                                <span class="font-bold text-slate-800 block">1. 주장의 명확성 (두괄식 제시)</span>
+                                <span class="text-slate-500 text-xs">서론에서 탐구 질문에 대한 내 핵심 결론(주장)을 분명히 밝혔는가?</span>
+                            </div>
+                        </label>
+
+                        <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="checkbox" class="self-check mt-1 w-4 h-4 text-blue-600 rounded focus:ring-blue-500" onchange="updateChecklistSummary()" data-label="사례 인용 및 출처 표기: 현실주의·자유주의 개념과 [사례 1~4]의 출처를 정확히 표기함">
+                            <div class="text-xs sm:text-sm">
+                                <span class="font-bold text-slate-800 block">2. 사례 인용 및 쓰기 윤리(출처 표기)</span>
+                                <span class="text-slate-500 text-xs">이론 개념과 함께 <code>[사례 1]</code> 등 인용 출처를 정확히 표시했는가?</span>
+                            </div>
+                        </label>
+
+                        <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="checkbox" class="self-check mt-1 w-4 h-4 text-blue-600 rounded focus:ring-blue-500" onchange="updateChecklistSummary()" data-label="반론-반박 논리: AI 반론을 반영하고 이에 대한 타당한 재반박 근거를 구성함">
+                            <div class="text-xs sm:text-sm">
+                                <span class="font-bold text-slate-800 block">3. 반론-반박 논리 전개</span>
+                                <span class="text-slate-500 text-xs">반대 시각(반론)을 짚고 이에 대한 나의 재반박 논리를 설득력 있게 썼는가?</span>
+                            </div>
+                        </label>
+
+                        <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="checkbox" class="self-check mt-1 w-4 h-4 text-blue-600 rounded focus:ring-blue-500" onchange="updateChecklistSummary()" data-label="진로 연계 시사점: 선택한 진로·관심 분야의 시각에서 해결 방향과 시사점을 도출함">
+                            <div class="text-xs sm:text-sm">
+                                <span class="font-bold text-slate-800 block">4. 진로 연계 시사점 및 제언</span>
+                                <span class="text-slate-500 text-xs">나의 진로·관심 분야와 연결된 구체적 해결 방향을 제시했는가?</span>
+                            </div>
+                        </label>
+
+                        <label class="flex items-start gap-3 p-3 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition">
+                            <input type="checkbox" class="self-check mt-1 w-4 h-4 text-blue-600 rounded focus:ring-blue-500" onchange="updateChecklistSummary()" data-label="분량 및 문장 호응: 400~600자 목표 분량과 주어-서술어 호응을 점검함">
+                            <div class="text-xs sm:text-sm">
+                                <span class="font-bold text-slate-800 block">5. 목표 분량(400~600자) 및 문장 완성도</span>
+                                <span class="text-slate-500 text-xs">목표 분량에 부합하며 주어와 서술어가 자연스럽게 호응하는가?</span>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- 자기 성찰 한 줄 메모 -->
+                    <div>
+                        <label for="reflection-note" class="block text-xs font-bold text-slate-700 mb-1.5">
+                            [선택] AI 반론-반박 활동을 통해 새롭게 깨달은 점 (성찰 기록)
+                        </label>
+                        <textarea id="reflection-note" rows="2" oninput="renderFinalReportCard()"
+                            placeholder="예: 내 주장의 약점(확전 위험)을 AI 반론으로 점검하면서 억지력과 외교적 조율의 균형이 중요함을 깨달았다."
+                            class="w-full p-2.5 text-xs border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                    </div>
+                </div>
+
+                <!-- 오른쪽 7칸: 최종 탐구 보고서 결과 카드 (인쇄 및 복사 대상) -->
+                <div class="lg:col-span-7">
+                    <div id="final-report-card" class="print-container bg-white border-2 border-slate-300 rounded-2xl shadow-md overflow-hidden">
+                        <!-- 결과지 헤더 -->
+                        <div class="bg-[#1E40AF] text-white px-6 py-4 flex items-center justify-between">
+                            <div>
+                                <div class="text-xs font-semibold text-blue-200">여수여자고등학교 | 국제 정치 w. 서논술형 3차시</div>
+                                <h3 class="text-lg font-extrabold tracking-tight mt-0.5">러시아-우크라이나 전쟁 심화 탐구 보고서</h3>
+                            </div>
+                            <div class="text-right text-xs bg-white/15 px-3 py-1.5 rounded-xl border border-white/20">
+                                <div class="font-bold" id="report-student-info">학번: 미입력 / 이름: 미입력</div>
+                                <div class="text-blue-100 text-[11px]" id="report-date">2026년 12월 15일</div>
+                            </div>
+                        </div>
+
+                        <!-- 결과지 본문 -->
+                        <div class="p-6 space-y-4 text-sm">
+                            <!-- 1. 탐구 설계 요약 -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+                                <div>
+                                    <span class="text-[11px] font-bold text-slate-500 block">진로·관심 분야</span>
+                                    <span id="report-career" class="text-xs font-bold text-[#1E40AF]">외교·안보</span>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] font-bold text-slate-500 block">핵심 개념어</span>
+                                    <span id="report-tags" class="text-xs font-semibold text-slate-800">-</span>
+                                </div>
+                                <div class="sm:col-span-2 pt-1 border-t border-slate-200">
+                                    <span class="text-[11px] font-bold text-slate-500 block">탐구 주제</span>
+                                    <span id="report-topic" class="text-xs font-bold text-slate-900">-</span>
+                                </div>
+                                <div class="sm:col-span-2">
+                                    <span class="text-[11px] font-bold text-slate-500 block">핵심 탐구 질문</span>
+                                    <span id="report-question" class="text-xs text-slate-700">-</span>
+                                </div>
+                            </div>
+
+                            <!-- 2. AI 반론-반박 논증 요약 -->
+                            <div class="space-y-2">
+                                <h4 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-[#2563EB]"></span>
+                                    <span>AI 반론–반박 탐구 기록</span>
+                                </h4>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                                    <div class="p-3 rounded-xl bg-rose-50/60 border border-rose-200">
+                                        <span class="font-bold text-rose-800 block mb-1">[AI 핵심 반론]</span>
+                                        <p id="report-counter" class="text-slate-700 leading-relaxed">-</p>
+                                    </div>
+                                    <div class="p-3 rounded-xl bg-blue-50/60 border border-blue-200">
+                                        <span class="font-bold text-[#1E40AF] block mb-1">[학생 재반박 논리]</span>
+                                        <p id="report-rebuttal" class="text-slate-700 leading-relaxed">-</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 3. 서-본-결 최종 심화 탐구 글 -->
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between">
+                                    <h4 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+                                        <span class="w-2 h-2 rounded-full bg-[#2563EB]"></span>
+                                        <span>서–본–결 심화 탐구 글쓰기</span>
+                                    </h4>
+                                    <span id="report-char-count" class="text-xs font-bold text-[#1E40AF]">총 0자 (공백 포함)</span>
+                                </div>
+                                <div id="report-essay-body" class="p-4 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm text-slate-800 leading-relaxed whitespace-pre-wrap min-h-[160px]">
+                                    3단계에서 작성한 심화 탐구 글이 이곳에 표시됩니다.
+                                </div>
+                            </div>
+
+                            <!-- 4. 자기 점검 및 성찰 -->
+                            <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-2 text-xs">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-bold text-slate-800">자기 점검 체크 결과</span>
+                                    <span id="report-check-status" class="font-bold text-emerald-700">0 / 5 항목 충족</span>
+                                </div>
+                                <p id="report-check-list-text" class="text-slate-600 text-[11px] leading-relaxed">
+                                    체크리스트 항목을 선택하면 충족 내용이 기록됩니다.
+                                </p>
+                                <div id="report-reflection-wrap" class="hidden pt-2 border-t border-slate-200">
+                                    <span class="font-bold text-slate-700">• 자기 성찰 메모: </span>
+                                    <span id="report-reflection-text" class="text-slate-600"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 숨겨진 클립보드 복사용 텍스트 영역 -->
+    <textarea id="clipboard-helper" class="fixed -top-96 left-0 opacity-0 pointer-events-none" aria-hidden="true"></textarea>
+
+    <script>
+        // =========================================================================
+        // 진로·관심 분야 6종 맞춤형 탐구 예시 데이터 사전
+        // =========================================================================
+        const CAREER_PRESETS = {
+            '외교·안보': {
+                desc: '국가의 생존을 위한 독자적 군사 대비([사례 1])와 동맹 차원의 집단안보([사례 2]) 사이에서 확전을 억제하고 안보 균형을 잡는 외교 전략을 탐구합니다.',
+                topic: '폴란드의 독자적 파병 의지와 나토(NATO) 집단안보의 균형점 모색',
+                question: '인접국의 독자적 군사 대비([사례 1])와 나토 차원의 집단안보([사례 2])가 맞물릴 때, 유럽의 확전 위험을 줄이기 위해 외교·안보 전략은 어느 쪽에 무게를 두어야 하는가?',
+                claim: '독자적 억지력만 강조하면 우발적 확전 위험이 커지므로, 동맹 간 조율과 외교적 안전장치를 병행하는 균형 전략이 필요하다.',
+                tags: ['현실주의', '집단안보', '확전 억제'],
+                implication: '외교·안보 관점에서 동맹 간 위기 관리 소통 채널을 상시 가동해 단독 행동의 확전 위험을 통제하면서도 억지력을 유지하는 다층적 안보 설계가 필요하다.'
+            },
+            '경제·통상·에너지': {
+                desc: '대러 경제 제재 연대 속에서도 값싼 에너지를 거래하는 경제적 실리주의([사례 3])가 자유주의적 상호의존과 글로벌 공급망에 미치는 영향을 분석합니다.',
+                topic: '대러 제재 연대 속 경제적 실리주의 확산과 글로벌 에너지 공급망 재편',
+                question: '전쟁 중 각국이 규범적 제재 연대보다 값싼 에너지 거래 등 경제적 실리주의([사례 3])를 택하는 현상은 자유주의의 한계일 뿐인가, 아니면 공급망 위험을 관리하는 합리적 조정 과정인가?',
+                claim: '경제적 실리주의는 단기적으로 제재 연대를 약화시키지만, 편중된 자원 의존 구조를 다변화하고 공급망 안보를 재설계하는 계기가 될 수 있다.',
+                tags: ['자유주의', '경제적 실리주의', '경제적 상호의존'],
+                implication: '경제·통상·에너지 관점에서 특정 국가에 대한 에너지·자원 편중을 줄이고, 제재의 실효성과 공급망 안정을 함께 달성하는 다변화 통상 전략이 요구된다.'
+            },
+            '법·인권·국제기구': {
+                desc: '힘의 논리가 지배하는 전시 상황에서도 피란민 보호와 국제 인도법 준수, 인도적 통로 협력([사례 4])이 갖는 국제법적·규범적 의의를 탐구합니다.',
+                topic: '무력 충돌 속 인도적 지원·국제 인도법의 실효성과 현실주의의 한계',
+                question: '군사적 힘과 안보 계산이 지배하는 전쟁 상황에서도 피란민 구호와 인도적 통로 마련([사례 4])이 이어지는 현상은 현실주의의 한계를 어떻게 드러내는가?',
+                claim: '인도적 지원이 전쟁을 즉각 멈추지는 못하더라도, 민간인 보호 기준을 지키고 전후 국제법적 책임과 평화 회복의 토대를 남긴다는 점에서 필수적이다.',
+                tags: ['현실주의', '자유주의', '인도적 협력'],
+                implication: '법·인권·국제기구 관점에서 전시 민간인 보호를 위한 국제 인도법 집행력을 강화하고, 국제기구와 시민사회가 결합된 인도적 보호 체계를 제도화해야 한다.'
+            },
+            '미디어·언론': {
+                desc: '러시아의 회색지대 도발과 나토 회원국 간 대응 수위 논란·여론 분열([사례 2]) 속에서 언론 보도의 프레임과 공론장 책임을 분석합니다.',
+                topic: '하이브리드 도발과 동맹 내부 여론 분열 속 언론의 위기 보도 역할',
+                question: '나토 회원국 간 대응 수위를 두고 입장 차와 여론 분열([사례 2])이 나타날 때, 언론 보도는 안보 위기 경각심과 확전 자제 중 어떤 프레임에 주력해야 하는가?',
+                claim: '공포와 강경 대응만을 부추기는 보도는 우발적 충돌 위험을 키우므로, 각국의 안보 계산과 인도적 피해([사례 4])를 균형 있게 전달해야 한다.',
+                tags: ['자유주의', '집단안보', '확전 억제'],
+                implication: '미디어·언론 관점에서 위기 상황일수록 확인되지 않은 군사 정보와 선정적 확전 프레임을 경계하고, 다각적 맥락과 인도적 현실을 검증·보도하는 저널리즘 윤리가 필요하다.'
+            },
+            '보건·인도적 지원': {
+                desc: '국가 안보와 군사력 증강([사례 1])이 우선시되는 전시 환경에서 피란민 의료·구호 체계와 초국가적 인도주의 연대([사례 4])의 지속 가능성을 모색합니다.',
+                topic: '장기전 속 피란민 구호·의료 지원 체계와 초국가적 인도주의 연대',
+                question: '국가의 생존과 군사력 증강([사례 1])이 최우선시되는 전시 상황에서 국제기구·NGO의 보건·피란민 지원([사례 4])은 어떻게 지속 가능성을 확보할 수 있는가?',
+                claim: '전선의 군사 논리와 분리된 중립적 인도주의 통로와 다자간 보건·구호 협력망을 제도화해야 민간인 피해를 최소화할 수 있다.',
+                tags: ['인도적 협력', '현실주의', '자유주의'],
+                implication: '보건·인도적 지원 관점에서 교전 당사국의 정치적 이해관계로부터 독립된 인도적 통로 상시 보장과 인접국 의료·난민 수용 역량에 대한 국제적 재정 분담이 시급하다.'
+            },
+            '과학기술·사이버 안보': {
+                desc: '드론·미사일 영공 침범과 사보타주(파괴 공작) 시대에 첨단 방공·영공 밖 요격 기술([사례 1·2])이 억지력과 확전 통제에 미치는 양면성을 탐구합니다.',
+                topic: '드론·미사일 영공 침범 및 사보타주 시대의 선제 방어와 확전 통제',
+                question: '드론 침범과 파괴 공작 등 회색지대 도발([사례 1·2])이 이어질 때, 첨단 방공·영공 밖 요격 기술의 선제적 활용은 억지력을 높이는가, 아니면 전면전 트리거가 되는가?',
+                claim: '첨단 방어 기술의 선제적 활용은 자국 방어에 효과적일 수 있으나, 명확한 교전 규칙과 동맹 간 사전 합의 없이 사용할 경우 의도치 않은 확전을 부를 수 있다.',
+                tags: ['현실주의', '세력균형', '확전 억제'],
+                implication: '과학기술·사이버 안보 관점에서 첨단 방공·탐지 역량을 고도화하는 동시에, 회색지대 도발에 대한 동맹 공동 교전 수칙과 오인 충돌 방지 핫라인을 구축해야 한다.'
+            }
+        };
+
+        // =========================================================================
+        // 상태 관리 객체
+        // =========================================================================
+        const appState = {
+            currentStep: 1,
+            career: '외교·안보',
+            selectedTags: [],
+            chatHistory: [], // { role: 'ai' | 'user', text: string }
+            aiTurnCount: 0,
+            lastAiCounter: '',
+            lastStudentRebuttal: '',
+            careerBotLastKeyword: '',
+            careerBotRecommendations: []
+        };
+
+        // 초기화
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            updateCareerExampleDisplay('외교·안보');
+            updateCharCount();
+            renderFinalReportCard();
+        });
+
+        // =========================================================================
+        // 토스트 알림 함수 (alert 금지 준수)
+        // =========================================================================
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                info: 'bg-slate-900 text-white border-slate-700',
+                success: 'bg-emerald-700 text-white border-emerald-600',
+                warning: 'bg-amber-600 text-white border-amber-500'
+            };
+            toast.className = `pointer-events-auto flex items-center gap-2 px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-semibold transition-all duration-300 ${colors[type] || colors.info}`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // =========================================================================
+        // 단계 전환 로직
+        // =========================================================================
+        function switchStep(stepNum) {
+            appState.currentStep = stepNum;
+
+            // 패널 표시 전환
+            document.querySelectorAll('.step-panel').forEach((panel, idx) => {
+                if (idx + 1 === stepNum) {
+                    panel.classList.remove('hidden');
+                } else {
+                    panel.classList.add('hidden');
+                }
+            });
+
+            // 탭 버튼 스타일 업데이트
+            for (let i = 1; i <= 4; i++) {
+                const btn = document.getElementById(`tab-btn-${i}`);
+                const badge = btn.querySelector('span');
+                if (i === stepNum) {
+                    btn.className = 'step-tab flex items-center justify-center sm:justify-start gap-2.5 px-3.5 py-2.5 rounded-xl text-left transition cursor-pointer bg-white text-[#1E40AF] shadow-sm font-bold';
+                    badge.className = 'w-6 h-6 rounded-full bg-[#1E40AF] text-white text-xs flex items-center justify-center font-extrabold shrink-0';
+                } else {
+                    btn.className = 'step-tab flex items-center justify-center sm:justify-start gap-2.5 px-3.5 py-2.5 rounded-xl text-left transition cursor-pointer text-blue-100 hover:bg-white/10 font-medium';
+                    badge.className = 'w-6 h-6 rounded-full bg-white/20 text-white text-xs flex items-center justify-center font-extrabold shrink-0';
+                }
+            }
+
+            // 단계별 데이터 동기화
+            syncStepData();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function getEffectiveCareer() {
+            return appState.career;
+        }
+
+        function syncStepData() {
+            const career = getEffectiveCareer();
+            const topic = document.getElementById('inquiry-topic').value.trim();
+            const question = document.getElementById('inquiry-question').value.trim();
+            const claim = document.getElementById('initial-claim').value.trim();
+            const tagsText = appState.selectedTags.length > 0 ? appState.selectedTags.map(t => `#${t}`).join(', ') : '미선택';
+
+            // 2단계 상단 요약 업데이트
+            document.getElementById('summary-career-topic').textContent = `[${career}] ${topic || '탐구 주제를 입력해 주세요.'}`;
+            document.getElementById('summary-claim-preview').textContent = claim || '1단계에서 초기 주장을 입력하면 이곳에 표시됩니다.';
+
+            // 3단계 참고 카드 업데이트
+            document.getElementById('ref-question').textContent = `[${career}] ${question || '탐구 질문 미입력'}`;
+            document.getElementById('ref-tags').textContent = tagsText;
+            document.getElementById('ref-counter').textContent = document.getElementById('material-counter').value.trim() || '2단계에서 AI 반론을 추출해 주세요.';
+            document.getElementById('ref-rebuttal').textContent = document.getElementById('material-rebuttal').value.trim() || '2단계에서 재반박을 정리해 주세요.';
+            document.getElementById('ref-implication').textContent = document.getElementById('material-implication').value.trim() || '진로 연계 시사점을 정리해 주세요.';
+
+            // 4단계 결과지 렌더링
+            renderFinalReportCard();
+        }
+
+        // =========================================================================
+        // 1단계: 탐구 설계 인터랙션 (진로 선택 시 예시 주제·질문·주장 실시간 전환)
+        // =========================================================================
+        function updateCareerExampleDisplay(careerName) {
+            const preset = CAREER_PRESETS[careerName] || CAREER_PRESETS['외교·안보'];
+
+            document.getElementById('dynamic-card-title').textContent = `[${careerName}] 분야 맞춤형 탐구 예시`;
+            document.getElementById('dynamic-card-desc').textContent = preset.desc;
+            document.getElementById('dynamic-ex-topic').textContent = preset.topic;
+            document.getElementById('dynamic-ex-question').textContent = preset.question;
+            document.getElementById('dynamic-ex-claim').textContent = preset.claim;
+
+            // 입력창 placeholder도 선택한 진로 분야에 맞게 즉시 전환
+            document.getElementById('inquiry-topic').placeholder = `예: ${preset.topic}`;
+            document.getElementById('inquiry-question').placeholder = `예: ${preset.question}`;
+            document.getElementById('initial-claim').placeholder = `예: ${preset.claim}`;
+        }
+
+        function selectCareer(careerName, btnEl) {
+            appState.career = careerName;
+            document.querySelectorAll('.career-btn').forEach(btn => {
+                btn.className = 'career-btn px-3 py-2.5 rounded-xl border border-slate-200 hover:border-blue-300 text-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer';
+            });
+            if (btnEl) {
+                btnEl.className = 'career-btn active-career px-3 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer bg-blue-50 border-[#2563EB] text-[#1E40AF]';
+            }
+
+            updateCareerExampleDisplay(careerName);
+            syncStepData();
+            showToast(`[${careerName}] 분야에 맞는 예시 주제와 질문으로 전환되었습니다.`);
+        }
+
+        // =========================================================================
+        // 1단계 우측: 진로 키워드 맞춤형 주제 추천 AI 챗봇 로직
+        // =========================================================================
+        const CAREER_KEYWORD_TEMPLATES = [
+            {
+                match: ['간호', '보건', '의료', '의학', '약학', '응급', '구호'],
+                careerLabel: '보건·의료·인도적 지원',
+                baseCareerBtn: '보건·인도적 지원',
+                topics: [
+                    {
+                        title: '전시 피란민 응급·감염병 대응과 초국가적 인도적 의료 협력의 한계와 과제',
+                        question: '국가의 생존과 군사력 증강([사례 1])이 우선시되는 전쟁 속에서 국제기구와 인접국의 피란민 보건·의료 지원([사례 4])은 어떻게 지속 가능성을 확보할 수 있는가?',
+                        claim: '전선의 군사 논리와 분리된 중립적 인도주의 의료 통로와 다자간 보건 재정 분담 체계를 제도화해야 민간인 생명권을 지킬 수 있다.',
+                        tags: ['인도적 협력', '현실주의', '자유주의'],
+                        cases: '[사례 1], [사례 4]'
+                    },
+                    {
+                        title: '경제적 실리주의 확산 속 전시 필수 의약품·의료 물자 공급망 안보 전략',
+                        question: '각국이 자국 실익을 우선시하는 경제적 실리주의([사례 3]) 환경에서 전시 필수 의약품 및 인도적 물자의 안정적 공급은 규범적 연대만으로 보장될 수 있는가?',
+                        claim: '도덕적 연대만으로는 전시 보건 물자 공백이 발생할 수 있으므로, 다자간 필수의약품 비축 협정과 다변화된 조달망 구축이 병행되어야 한다.',
+                        tags: ['자유주의', '경제적 실리주의', '인도적 협력'],
+                        cases: '[사례 3], [사례 4]'
+                    },
+                    {
+                        title: '나토(NATO) 집단안보 체제 내 민·군 합동 전시 의료·후송 협력 시스템 분석',
+                        question: '동맹국 간 군사 개입 수위에 입장 차([사례 2])가 존재할 때, 비전투 영역인 전시 응급의료·부상자 후송 협력은 집단안보 결속의 촉매제가 될 수 있는가?',
+                        claim: '직접 교전에 부담을 느끼는 회원국도 인도적 의료·후송 지원에는 적극 참여할 수 있어 동맹의 실질적 연대와 민간인 보호를 동시에 높일 수 있다.',
+                        tags: ['집단안보', '자유주의', '인도적 협력'],
+                        cases: '[사례 2], [사례 4]'
+                    }
+                ]
+            },
+            {
+                match: ['ai', '인공지능', '반도체', '컴퓨터', '소프트웨어', '사이버', '드론', '공학', '데이터', '과학기술'],
+                careerLabel: '과학기술·AI·사이버 안보',
+                baseCareerBtn: '과학기술·사이버 안보',
+                topics: [
+                    {
+                        title: '드론·미사일 영공 침범 시대의 AI 방공·선제 요격 기술과 확전 통제 딜레마',
+                        question: '드론 침범과 사보타주 도발([사례 1·2])이 이어질 때, 첨단 방공·영공 밖 요격 기술의 선제적 활용은 억지력을 높이는가, 아니면 의도치 않은 전면전 트리거가 되는가?',
+                        claim: '첨단 방어 기술은 자국 방어에 필수적이나, 명확한 교전 규칙과 동맹 간 사전 합의 없이 가동할 경우 오인 충돌과 확전 위험을 키울 수 있다.',
+                        tags: ['현실주의', '세력균형', '확전 억제'],
+                        cases: '[사례 1], [사례 2]'
+                    },
+                    {
+                        title: '대러 첨단 반도체·이중용도 기술 수출 통제와 경제적 실리주의의 균열',
+                        question: '서방의 첨단 기술·반도체 제재([사례 2])에도 우회 수출과 경제적 실리주의([사례 3])가 나타나는 상황에서, 기술 통제 연대의 실효성을 어떻게 높일 수 있는가?',
+                        claim: '단순 수출 금지 선언만으로는 우회 거래를 막기 어려우므로, 핵심 소재·장비 공급망 추적 시스템과 다자간 기술 안보 규범을 정교화해야 한다.',
+                        tags: ['자유주의', '경제적 실리주의', '경제적 상호의존'],
+                        cases: '[사례 2], [사례 3]'
+                    },
+                    {
+                        title: '전시 피란민 구호와 인도적 통로 운영을 지원하는 데이터·위성 기술의 규범적 활용',
+                        question: '군사 정찰에 주로 쓰이는 위성·AI 데이터 기술을 피란민 이동 경로 파악과 인도적 지원([사례 4])에 활용할 때 어떤 국제적 기준이 필요한가?',
+                        claim: '첨단 기술을 힘의 우위 확보([사례 1])에만 쓰지 않고 중립적 국제기구의 민간인 보호와 재난 구호에 개방함으로써 기술의 인도주의적 가치를 실현해야 한다.',
+                        tags: ['인도적 협력', '자유주의', '현실주의'],
+                        cases: '[사례 1], [사례 4]'
+                    }
+                ]
+            },
+            {
+                match: ['무역', '물류', '경제', '경영', '금융', '통상', '공급망', '해운'],
+                careerLabel: '경제·무역·글로벌 물류',
+                baseCareerBtn: '경제·통상·에너지',
+                topics: [
+                    {
+                        title: '대러 경제 제재 연대와 경제적 실리주의 충돌 속 글로벌 공급망 재편 전략',
+                        question: '전쟁 중 일부 국가가 제재 연대보다 값싼 에너지와 교역 이익([사례 3])을 우선시하는 현상은 자유주의 상호의존의 붕괴인가, 공급망 다변화의 전환점인가?',
+                        claim: '경제적 실리주의는 단기적으로 제재 효과를 약화시키지만, 특정 국가에 편중된 무역·물류 의존도를 낮추고 대체 공급망을 구축하는 계기가 된다.',
+                        tags: ['자유주의', '경제적 실리주의', '경제적 상호의존'],
+                        cases: '[사례 2], [사례 3]'
+                    },
+                    {
+                        title: '동유럽 안보 위기와 육상·해상 물류망 차단이 인접국 산업·안보에 미치는 영향',
+                        question: '폴란드와 발트 3국 인근의 파괴 공작과 군사적 긴장([사례 1·2])이 고조될 때, 국가와 기업은 경제적 효율성과 안보 회복력 중 무엇을 우선해야 하는가?',
+                        claim: '평시에는 비용 효율적 물류가 우선되지만, 지정학적 위기 속에서는 동맹국 중심의 우방국 공급망(프렌드쇼어링) 구축이 국가 생존과 직결된다.',
+                        tags: ['현실주의', '경제적 상호의존', '집단안보'],
+                        cases: '[사례 1], [사례 2]'
+                    },
+                    {
+                        title: '전시 식량·구호 물자 국제 물류 통로 확보를 위한 다자간 통상·인도적 협력',
+                        question: '군사적 봉쇄와 경제 제재가 맞물리는 상황에서도 식량·의약품 등 인도적 물류 통로([사례 4])를 유지하려면 어떤 제도적 장치가 필요한가?',
+                        claim: '전략 물자 제재와 인도적 구호 물류를 명확히 분리하는 국제 예외 규범과 다자간 보증 체계를 마련해야 글로벌 식량 위기와 인도적 참상을 막을 수 있다.',
+                        tags: ['인도적 협력', '자유주의', '경제적 상호의존'],
+                        cases: '[사례 3], [사례 4]'
+                    }
+                ]
+            },
+            {
+                match: ['건축', '도시', '재건', '토목', '공간', '인프라', '환경'],
+                careerLabel: '건축·도시재건·인프라',
+                baseCareerBtn: '보건·인도적 지원',
+                topics: [
+                    {
+                        title: '전후 우크라이나 도시 재건 협력과 인도적 연대([사례 4])의 국제정치적 의미',
+                        question: '전쟁의 파괴 속에서도 국제사회가 피란민 주거 지원과 전후 재건 연대([사례 4])를 논의하는 현상은 현실주의의 한계를 어떻게 보여주는가?',
+                        claim: '도시 재건 연대는 단순한 물리적 복구를 넘어 국제 규범과 공동체 회복을 지향한다는 점에서 힘과 안보만 강조하는 현실주의의 한계를 보완한다.',
+                        tags: ['인도적 협력', '현실주의', '자유주의'],
+                        cases: '[사례 1], [사례 4]'
+                    },
+                    {
+                        title: '에너지 인프라 공격과 공급 갈등([사례 3])에 대응하는 분산형 도시 에너지 설계',
+                        question: '러시아산 에너지 의존 갈등과 기간시설 파괴 위기([사례 3])를 겪은 유럽 사례는 미래 도시의 에너지·인프라 자립에 어떤 시사점을 주는가?',
+                        claim: '중앙집중식 화석연료 의존 구조를 재생에너지 기반의 분산형 마이크로 그리드로 전환해야 외부의 자원 무기화와 안보 충격에 견딜 수 있다.',
+                        tags: ['경제적 상호의존', '경제적 실리주의', '세력균형'],
+                        cases: '[사례 2], [사례 3]'
+                    },
+                    {
+                        title: '국경 방위 강화([사례 1])와 대규모 피란민 수용([사례 4])을 아우르는 접경 도시 계획',
+                        question: '안보 위협에 대비해 국경 방위를 강화하면서도([사례 1]) 수백만 피란민을 수용([사례 4])해야 하는 폴란드 접경 도시는 어떤 공간·제도적 균형을 추구해야 하는가?',
+                        claim: '방어 인프라 확충과 함께 피란민의 교육·의료·주거 통합을 지원하는 포용적 도시 인프라를 구축할 때 사회적 갈등을 줄이고 지속 가능한 연대를 이룰 수 있다.',
+                        tags: ['현실주의', '인도적 협력', '집단안보'],
+                        cases: '[사례 1], [사례 4]'
+                    }
+                ]
+            },
+            {
+                match: ['기후', '에너지', '신재생', '탄소', '자원', '화학', '전기'],
+                careerLabel: '기후·에너지·자원안보',
+                baseCareerBtn: '경제·통상·에너지',
+                topics: [
+                    {
+                        title: '천연가스 의존의 역설과 경제적 실리주의([사례 3])로 본 에너지 안보의 전환',
+                        question: '유럽의 러시아산 천연가스 의존과 일부 국가의 저가 에너지 매입([사례 3])은 경제적 상호의존이 평화를 보장한다는 자유주의 가설을 어떻게 반박하는가?',
+                        claim: '비대칭적 에너지 의존은 오히려 상대국에 자원 무기화 수단을 제공하므로, 에너지 수입선 다변화와 청정에너지 자립이 진정한 안보의 토대가 된다.',
+                        tags: ['자유주의', '경제적 실리주의', '경제적 상호의존'],
+                        cases: '[사례 2], [사례 3]'
+                    },
+                    {
+                        title: '안보 위기 속 단기 화석연료 회귀와 장기 탄소중립 규범 간의 정책적 딜레마',
+                        question: '전쟁으로 인한 에너지 가격 급등([사례 3]) 앞에서 각국이 단기적 에너지 실리를 택할 때, 국제 기후변화 대응 규범은 어떻게 유지될 수 있는가?',
+                        claim: '단기적 수급 안정을 병행하더라도 재생에너지 투자를 안보 전략과 결합해야 경제적 실리주의로 인한 기후 규범 후퇴를 막을 수 있다.',
+                        tags: ['경제적 실리주의', '자유주의', '현실주의'],
+                        cases: '[사례 3], [사례 4]'
+                    },
+                    {
+                        title: '전시 환경 파괴 및 에너지 시설 타격에 대한 국제 규범적 책임과 복구 협력',
+                        question: '전쟁 중 에너지·환경 기반시설 파괴로 인한 민간인 피해에 대해 국제사회가 인도적 지원과 책임 규명([사례 4])을 요구하는 것은 어떤 의의를 가지는가?',
+                        claim: '전시 환경·에너지 인프라 보호 원칙을 국제 규범으로 구체화해야 무력 충돌 속에서도 지속 가능한 생존 기반과 전후 회복의 토대를 지킬 수 있다.',
+                        tags: ['인도적 협력', '현실주의', '자유주의'],
+                        cases: '[사례 1], [사례 4]'
+                    }
+                ]
+            },
+            {
+                match: ['법', '인권', '국제기구', '외교', '정치', '행정', '사회', '난민'],
+                careerLabel: '법·인권·외교·국제기구',
+                baseCareerBtn: '법·인권·국제기구',
+                topics: [
+                    {
+                        title: '전시 피란민 보호와 국제 인도법 준수 요구로 본 현실주의의 이론적 한계',
+                        question: '군사적 힘과 안보 계산이 지배하는 전쟁 속에서도 피란민 구호와 인도적 통로 마련([사례 4])이 이어지는 현상은 현실주의의 한계를 어떻게 드러내는가?',
+                        claim: '인도적 지원이 전쟁을 즉각 멈추지는 못하더라도, 민간인 보호 기준을 세우고 전후 국제법적 책임과 평화 회복의 토대를 남긴다는 점에서 필수적이다.',
+                        tags: ['현실주의', '자유주의', '인도적 협력'],
+                        cases: '[사례 1], [사례 4]'
+                    },
+                    {
+                        title: '나토(NATO) 집단 방위 조항의 작동과 회원국 간 의사결정 분열([사례 2])의 제도적 보완',
+                        question: '집단안보 조약([사례 2])이 존재함에도 회원국 간 직접 충돌 우려와 국익 계산으로 공동 대응이 지연될 때, 국제기구와 동맹의 의사결정 구조는 어떻게 개선되어야 하는가?',
+                        claim: '만장일치제나 추상적 조약 문구만으로는 회색지대 도발에 신속히 대응하기 어려우므로, 단계별 자동 대응 프로토콜과 위기 조정 기구를 명문화해야 한다.',
+                        tags: ['집단안보', '자유주의', '현실주의'],
+                        cases: '[사례 1], [사례 2]'
+                    },
+                    {
+                        title: '대러 제재 연대의 균열([사례 3])을 극복하기 위한 국제법적 제재 이행 메커니즘',
+                        question: '일부 국가의 경제적 실리주의([사례 3])로 국제 제재의 실효성이 약화될 때, 국제 규범의 구속력을 높이기 위한 법적·제도적 대안은 무엇인가?',
+                        claim: '도덕적 호소만으로는 무임승차를 막기 어려우므로, 제재 우회 행위에 대한 2차적 금융·통상 규율과 투명한 이행 감시 체계를 결합해야 한다.',
+                        tags: ['자유주의', '경제적 실리주의', '집단안보'],
+                        cases: '[사례 2], [사례 3]'
+                    }
+                ]
+            },
+            {
+                match: ['언론', '미디어', '신문', '방송', '홍보', '커뮤니케이션', '콘텐츠', '심리'],
+                careerLabel: '언론·미디어·커뮤니케이션',
+                baseCareerBtn: '미디어·언론',
+                topics: [
+                    {
+                        title: '동맹 내부 대응 수위 논란과 여론 분열([사례 2]) 속 언론의 위기 보도 프레임 분석',
+                        question: '나토 회원국 간 군사 개입 수위를 두고 입장 차와 여론 분열([사례 2])이 나타날 때, 언론 보도는 안보 경각심과 확전 자제 중 어떤 프레임에 주력해야 하는가?',
+                        claim: '강경 대응만을 부추기는 선정적 보도는 우발적 충돌 위험을 키우므로, 각국의 안보 계산과 인도적 피해([사례 4])를 균형 있게 전달해야 한다.',
+                        tags: ['자유주의', '집단안보', '확전 억제'],
+                        cases: '[사례 2], [사례 4]'
+                    },
+                    {
+                        title: '회색지대 도발과 인지전(정보전) 시대의 팩트체크 및 공론장 방어 전략',
+                        question: '러시아의 애매한 도발과 여론 분열 유도([사례 2])가 이어질 때, 민주주의 사회는 표현의 자유를 지키면서 허위정보에 어떻게 대응해야 하는가?',
+                        claim: '국가 주도의 일방적 통제보다 독립적 팩트체크 네트워크와 시민의 미디어 리터러시 강화를 통해 동맹 내부의 불신과 분열을 예방해야 한다.',
+                        tags: ['자유주의', '집단안보', '현실주의'],
+                        cases: '[사례 1], [사례 2]'
+                    },
+                    {
+                        title: '전시 피란민과 인도적 위기([사례 4])에 대한 국제 보도가 글로벌 연대에 미치는 영향',
+                        question: '안보·무기 중심의 전황 보도([사례 1])를 넘어 피란민의 삶과 구호 현장을 조명하는 인도주의 저널리즘([사례 4])은 국제 여론과 정책을 어떻게 변화시키는가?',
+                        claim: '인간 중심의 심층 보도는 냉혹한 국익 계산을 넘어 시민사회와 국제기구의 인도적 지원과 연대를 이끌어내는 실질적 동력이 된다.',
+                        tags: ['인도적 협력', '현실주의', '자유주의'],
+                        cases: '[사례 1], [사례 4]'
+                    }
+                ]
+            }
+        ];
+
+        function triggerCareerKeyword(keyword) {
+            const input = document.getElementById('career-bot-input');
+            input.value = keyword;
+            sendCareerBotMessage();
+        }
+
+        function appendCareerBotBubble(role, htmlContent) {
+            const container = document.getElementById('career-bot-messages');
+            const wrapper = document.createElement('div');
+            if (role === 'user') {
+                wrapper.className = 'flex items-start justify-end gap-2';
+                wrapper.innerHTML = `
+                    <div class="bg-emerald-700 text-white rounded-2xl rounded-tr-none px-3.5 py-2 shadow-sm max-w-[85%] text-xs leading-relaxed font-medium">
+                        ${htmlContent}
+                    </div>
+                `;
+            } else {
+                wrapper.className = 'flex items-start gap-2';
+                wrapper.innerHTML = `
+                    <div class="w-7 h-7 rounded-lg bg-emerald-700 text-white flex items-center justify-center shrink-0 mt-0.5">
+                        <i data-lucide="bot" class="w-3.5 h-3.5"></i>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none p-3 shadow-sm max-w-[92%] text-xs text-slate-700 leading-relaxed space-y-2.5">
+                        ${htmlContent}
+                    </div>
+                `;
+            }
+            container.appendChild(wrapper);
+            lucide.createIcons();
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function buildCareerRecommendations(rawInput) {
+            const lower = rawInput.toLowerCase();
+
+            // 후속 수정 요청인지 판별
+            const isFollowUp = appState.careerBotRecommendations.length > 0 && (
+                lower.includes('좁혀') || lower.includes('구체') || lower.includes('세특') ||
+                lower.includes('한계') || lower.includes('현실주의') || lower.includes('자유주의') ||
+                lower.includes('다시') || lower.includes('더')
+            );
+
+            if (isFollowUp) {
+                const baseKeyword = appState.careerBotLastKeyword || '희망 진로';
+                let focusAngle = '이론의 한계와 대안';
+                let focusTag = '인도적 협력';
+                let focusCases = '[사례 3], [사례 4]';
+
+                if (lower.includes('현실주의')) {
+                    focusAngle = '현실주의의 설명력과 한계';
+                    focusTag = '현실주의';
+                    focusCases = '[사례 1], [사례 4]';
+                } else if (lower.includes('자유주의')) {
+                    focusAngle = '자유주의 집단안보와 실리주의 한계';
+                    focusTag = '자유주의';
+                    focusCases = '[사례 2], [사례 3]';
+                }
+
+                const refinedTopics = appState.careerBotRecommendations.map((item, idx) => ({
+                    title: `[심화·${focusAngle}] ${item.title}`,
+                    question: `${item.question} 특히 ${focusCases}에서 드러나는 이론적 한계를 어떻게 극복할 수 있는가?`,
+                    claim: `${item.claim} 나아가 ${focusCases}가 보여주는 한계를 보완하기 위해 제도적·정책적 안전장치를 함께 설계해야 한다.`,
+                    tags: Array.from(new Set([focusTag, ...item.tags])).slice(0, 3),
+                    cases: focusCases
+                }));
+
+                appState.careerBotRecommendations = refinedTopics;
+                return {
+                    careerLabel: `${baseKeyword} (심화 조정)`,
+                    baseCareerBtn: appState.career,
+                    intro: `요청하신 방향(<strong>${escapeHtml(rawInput)}</strong>)에 맞춰 <strong>[${escapeHtml(baseKeyword)}]</strong> 탐구 주제 3가지를 세특용으로 더욱 날카롭게 다듬었습니다.`,
+                    topics: refinedTopics
+                };
+            }
+
+            // 키워드 매칭 템플릿 탐색
+            for (const group of CAREER_KEYWORD_TEMPLATES) {
+                if (group.match.some(k => lower.includes(k))) {
+                    appState.careerBotLastKeyword = rawInput;
+                    appState.careerBotRecommendations = group.topics;
+                    return {
+                        careerLabel: `${rawInput} (${group.careerLabel})`,
+                        baseCareerBtn: group.baseCareerBtn,
+                        intro: `입력하신 <strong>[${escapeHtml(rawInput)}]</strong> 키워드와 러-우 전쟁 <strong>[사례 1~4]</strong>, 현실주의·자유주의 관점을 연결한 맞춤형 탐구 주제 3가지입니다.`,
+                        topics: group.topics
+                    };
+                }
+            }
+
+            // 사용자 자유 키워드 범용 생성 (예: 교육, 심리, 체육, 예술, 통계 등 어떤 키워드든 맞춤형 생성)
+            const cleanKw = rawInput.replace(/학과|분야|진로|관련/g, '').trim() || rawInput;
+            appState.careerBotLastKeyword = cleanKw;
+            const customTopics = [
+                {
+                    title: `[${cleanKw} × 현실주의] 안보 위기와 자력 방위([사례 1]) 속에서 본 ${cleanKw}의 역할과 한계`,
+                    question: `폴란드의 군사력 강화와 독자적 대응 의지([사례 1])처럼 생존과 안보가 최우선시되는 위기 상황에서, '${cleanKw}' 분야는 어떤 현실적 과제와 한계에 직면하는가?`,
+                    claim: `국가 안보와 힘의 논리가 지배하는 위기 속에서도 '${cleanKw}' 분야의 전문성과 다자 협력이 결합될 때 갈등의 파급 피해를 줄이고 지속 가능한 해법을 찾을 수 있다.`,
+                    tags: ['현실주의', '세력균형', '인도적 협력'],
+                    cases: '[사례 1], [사례 4]'
+                },
+                {
+                    title: `[${cleanKw} × 자유주의 한계] 경제적 실리주의 확산([사례 3]) 속 ${cleanKw} 분야의 국제 협력 전략`,
+                    question: `각국이 규범적 연대보다 자국 실익을 우선시하는 경제적 실리주의([사례 3]) 환경에서, '${cleanKw}' 분야의 국제 규범과 협력 체계를 유지하려면 어떤 제도적 보완이 필요한가?`,
+                    claim: `추상적 규범 호소만으로는 이해관계 충돌을 넘기 어려우므로, '${cleanKw}' 분야에서 각국의 실질적 이익과 공동의 안전을 연결하는 호혜적 협력 제도를 설계해야 한다.`,
+                    tags: ['자유주의', '경제적 실리주의', '집단안보'],
+                    cases: '[사례 2], [사례 3]'
+                },
+                {
+                    title: `[${cleanKw} × 인도적 연대] 전쟁 속 인도적 지원과 협력([사례 4])을 확장하는 ${cleanKw}의 기여 방안`,
+                    question: `무력 충돌의 한복판에서도 피란민 구호와 인도적 협력([사례 4])이 이어지는 현상은 '${cleanKw}' 분야가 국제 사회의 보편적 가치 실현에 어떻게 기여할 수 있음을 보여주는가?`,
+                    claim: `힘의 투쟁만으로는 해결할 수 없는 인도적 위기 영역에서 '${cleanKw}' 분야의 전문적 지원과 초국가적 연대는 인간 존엄 보호와 전후 회복의 핵심 토대가 된다.`,
+                    tags: ['인도적 협력', '현실주의', '자유주의'],
+                    cases: '[사례 1], [사례 4]'
+                }
+            ];
+            appState.careerBotRecommendations = customTopics;
+            return {
+                careerLabel: `${cleanKw} 연계 탐구`,
+                baseCareerBtn: '법·인권·국제기구',
+                intro: `입력하신 <strong>[${escapeHtml(cleanKw)}]</strong> 키워드를 러-우 전쟁 <strong>[사례 1~4]</strong> 및 현실주의·자유주의 관점과 결합해 3가지 심화 탐구 주제를 설계했습니다.`,
+                topics: customTopics
+            };
+        }
+
+        function sendCareerBotMessage() {
+            const input = document.getElementById('career-bot-input');
+            const text = input.value.trim();
+            if (!text) {
+                showToast('희망 진로나 관심 키워드를 입력해 주세요.', 'warning');
+                return;
+            }
+
+            appendCareerBotBubble('user', escapeHtml(text));
+            input.value = '';
+
+            const result = buildCareerRecommendations(text);
+            const cardsHtml = result.topics.map((t, idx) => {
+                const tagsBadge = t.tags.map(tag => `<span class="px-1.5 py-0.5 rounded bg-blue-50 text-[#1E40AF] border border-blue-200 text-[10px] font-bold">#${tag}</span>`).join(' ');
+                return `
+                    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-emerald-400 transition space-y-1.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div class="font-extrabold text-slate-900 text-xs leading-snug">
+                                <span class="text-emerald-700">주제 ${idx + 1}.</span> ${escapeHtml(t.title)}
+                            </div>
+                            <button type="button" onclick="applyRecommendedTopic(${idx}, '${escapeHtml(result.careerLabel)}', '${escapeHtml(result.baseCareerBtn)}')"
+                                class="shrink-0 inline-flex items-center gap-1 bg-emerald-700 hover:bg-emerald-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg shadow-sm transition active:scale-95 cursor-pointer">
+                                <span>이 주제로 바로 적용</span>
+                            </button>
+                        </div>
+                        <div class="text-[11px] text-slate-600"><strong class="text-slate-800">• 탐구 질문:</strong> ${escapeHtml(t.question)}</div>
+                        <div class="text-[11px] text-slate-600"><strong class="text-slate-800">• 초기 주장:</strong> ${escapeHtml(t.claim)}</div>
+                        <div class="flex flex-wrap items-center justify-between gap-1 pt-1 border-t border-slate-200/80">
+                            <div class="flex flex-wrap gap-1">${tagsBadge}</div>
+                            <span class="text-[10px] font-bold text-slate-500">연결: ${escapeHtml(t.cases)}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            appendCareerBotBubble('ai', `
+                <p>${result.intro}</p>
+                <div class="space-y-2">${cardsHtml}</div>
+                <p class="text-[11px] text-slate-500 pt-0.5">💡 마음에 드는 카드의 <strong>[이 주제로 바로 적용]</strong>을 누르거나, <em>"현실주의 한계 쪽으로 더 좁혀줘"</em>처럼 후속 질문을 입력해 보세요.</p>
+            `);
+        }
+
+        function applyRecommendedTopic(topicIndex, careerLabel, baseCareerBtn) {
+            const topicObj = appState.careerBotRecommendations[topicIndex];
+            if (!topicObj) return;
+
+            // 상단 6대 분야 버튼 시각 상태 동기화
+            if (baseCareerBtn && CAREER_PRESETS[baseCareerBtn]) {
+                document.querySelectorAll('.career-btn').forEach(btn => {
+                    if (btn.textContent.includes(baseCareerBtn)) {
+                        btn.className = 'career-btn active-career px-3 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer bg-blue-50 border-[#2563EB] text-[#1E40AF]';
+                    } else {
+                        btn.className = 'career-btn px-3 py-2.5 rounded-xl border border-slate-200 hover:border-blue-300 text-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer';
+                    }
+                });
+                updateCareerExampleDisplay(baseCareerBtn);
+            }
+
+            // 학생이 입력한 구체적 진로 분야명 반영
+            appState.career = careerLabel || baseCareerBtn || appState.career;
+
+            // 핵심 개념어 3개 선택 상태 반영
+            appState.selectedTags = [];
+            const pool = document.getElementById('concept-tags-pool');
+            const existingBtns = Array.from(pool.querySelectorAll('.concept-tag'));
+
+            existingBtns.forEach(btn => {
+                const tag = btn.textContent.replace(/^#/, '');
+                if (topicObj.tags.includes(tag)) {
+                    appState.selectedTags.push(tag);
+                    btn.className = 'concept-tag px-3 py-1.5 rounded-full text-xs font-semibold border border-[#1E40AF] bg-[#1E40AF] text-white transition cursor-pointer';
+                } else {
+                    btn.className = 'concept-tag px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-400 transition cursor-pointer';
+                }
+            });
+
+            // 풀에 없는 새 태그가 있다면 자동 추가
+            topicObj.tags.forEach(tag => {
+                if (!appState.selectedTags.includes(tag)) {
+                    appState.selectedTags.push(tag);
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.textContent = `#${tag}`;
+                    btn.className = 'concept-tag px-3 py-1.5 rounded-full text-xs font-semibold border border-[#1E40AF] bg-[#1E40AF] text-white transition cursor-pointer';
+                    btn.onclick = () => toggleConceptTag(tag, btn);
+                    pool.appendChild(btn);
+                }
+            });
+            document.getElementById('selected-tags-count').textContent = `${appState.selectedTags.length}개 선택됨`;
+
+            // 1단계 입력칸 채우기
+            document.getElementById('inquiry-topic').value = topicObj.title;
+            document.getElementById('inquiry-question').value = topicObj.question;
+            document.getElementById('initial-claim').value = topicObj.claim;
+
+            // 2단계 AI 반론-반박 챗봇도 해당 질문으로 즉시 준비/연동
+            resetChat(true);
+            appendChatBubble('user', `<strong>[내 탐구 질문]</strong> ${escapeHtml(topicObj.question)}<br><strong>[내 초기 주장]</strong> ${escapeHtml(topicObj.claim)}`);
+            const counterHtml = generateSmartCounterArgument(topicObj.question, topicObj.claim, appState.career);
+            const plainCounter = counterHtml.replace(/<[^>]*>/g, '');
+            appState.lastAiCounter = plainCounter;
+            appState.aiTurnCount = 1;
+            appState.chatHistory.push({ role: 'ai', text: plainCounter });
+            appendChatBubble('ai', counterHtml);
+            document.getElementById('turn-indicator').textContent = '진행 상태: 추천 주제 연동 완료 → 2단계에서 재반박을 이어가세요';
+            document.getElementById('material-counter').value = plainCounter.replace(/^\[반론 제시\]\s*/, '');
+
+            syncStepData();
+            showToast('추천 주제가 1단계 설계 폼과 2단계 논증 챗봇에 적용되었습니다!', 'success');
+        }
+
+        function resetCareerBot() {
+            appState.careerBotLastKeyword = '';
+            appState.careerBotRecommendations = [];
+            const container = document.getElementById('career-bot-messages');
+            container.innerHTML = `
+                <div class="flex items-start gap-2">
+                    <div class="w-7 h-7 rounded-lg bg-emerald-700 text-white flex items-center justify-center shrink-0 mt-0.5">
+                        <i data-lucide="bot" class="w-3.5 h-3.5"></i>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none p-3 shadow-sm text-xs text-slate-700 leading-relaxed">
+                        초기화되었습니다. 희망 진로나 관심 키워드(예: <strong>간호·보건, AI·반도체, 무역·물류, 건축·도시재건, 기후·에너지, 법조·인권</strong>)를 입력해 보세요!
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+            showToast('진로 주제 추천 챗봇이 초기화되었습니다.');
+        }
+
+        function applyCareerPresetToInputs() {
+// ... existing code ... -->
+        function resetChat(silent = false) {
+            appState.chatHistory = [];
+            appState.aiTurnCount = 0;
+            appState.lastAiCounter = '';
+            appState.lastStudentRebuttal = '';
+
+            const container = document.getElementById('chat-messages');
+            container.innerHTML = `
+                <div class="flex items-start gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-[#1E40AF] text-white flex items-center justify-center shrink-0 mt-0.5">
+                        <i data-lucide="bot" class="w-4 h-4"></i>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none p-3.5 shadow-sm max-w-[88%]">
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            대화가 초기화되었습니다. 상단의 <strong>[반론 받기]</strong> 버튼을 눌러 새로운 논증 대화를 시작해 보세요!
+                        </p>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+            document.getElementById('turn-indicator').textContent = '진행 상태: 반론 대기 중';
+            if (!silent) {
+                showToast('채팅 대화가 초기화되었습니다.');
+            }
+        }
+// ... existing code ... -->
